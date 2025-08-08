@@ -83,12 +83,14 @@ export default function WorkerCard({ worker, userCoords }: WorkerCardProps) {
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center bg-gray-50/50 mt-auto">
         <p className="text-lg font-semibold text-primary">
-          ${worker.hourlyRate}
+          ₹{worker.hourlyRate}
           <span className="text-xs font-normal text-muted-foreground">/hr</span>
         </p>
-        <Button size="sm">
+        <Button asChild size="sm">
+          <a href={`tel:${worker.phone}`}>
             <Phone className="mr-2 h-4 w-4" />
             Contact
+          </a>
         </Button>
       </CardFooter>
     </Card>
