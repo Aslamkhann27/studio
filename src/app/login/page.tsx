@@ -73,19 +73,21 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
     const form = e.target as HTMLFormElement;
-    const email = (form.elements.namedItem('email') as HTMLInputElement).value;
-    const password = (form.elements.namedItem('password') as HTMLInputElement).value;
     
     try {
         let userCredential;
         if (action === 'signin') {
+            const email = (form.elements.namedItem('email-signin') as HTMLInputElement).value;
+            const password = (form.elements.namedItem('password-signin') as HTMLInputElement).value;
             userCredential = await signInWithEmailAndPassword(auth, email, password);
             toast({
                 title: 'Sign in successful!',
                 description: `Welcome back!`,
             });
         } else {
-            const name = (form.elements.namedItem('name') as HTMLInputElement).value;
+            const email = (form.elements.namedItem('email-signup') as HTMLInputElement).value;
+            const password = (form.elements.namedItem('password-signup') as HTMLInputElement).value;
+            const name = (form.elements.namedItem('name-signup') as HTMLInputElement).value;
             userCredential = await createUserWithEmailAndPassword(auth, email, password);
             if (userCredential.user) {
                 await updateProfile(userCredential.user, { displayName: name });
@@ -147,14 +149,14 @@ export default function LoginPage() {
                     <Label htmlFor="email-signin">Email</Label>
                     <div className="relative">
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="email-signin" name="email" type="email" placeholder="m@example.com" required className="pl-10" />
+                        <Input id="email-signin" name="email-signin" type="email" placeholder="m@example.com" required className="pl-10" />
                     </div>
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="password-signin">Password</Label>
                     <div className="relative">
                         <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="password-signin" name="password" type="password" required className="pl-10"/>
+                        <Input id="password-signin" name="password-signin" type="password" required className="pl-10"/>
                     </div>
                 </div>
               </CardContent>
@@ -184,21 +186,21 @@ export default function LoginPage() {
                     <Label htmlFor="name-signup">Full Name</Label>
                     <div className="relative">
                         <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="name-signup" name="name" placeholder="John Doe" required className="pl-10"/>
+                        <Input id="name-signup" name="name-signup" placeholder="John Doe" required className="pl-10"/>
                     </div>
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="email-signup">Email</Label>
                      <div className="relative">
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="email-signup" name="email" type="email" placeholder="m@example.com" required className="pl-10"/>
+                        <Input id="email-signup" name="email-signup" type="email" placeholder="m@example.com" required className="pl-10"/>
                     </div>
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="password-signup">Password</Label>
                      <div className="relative">
                         <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="password-signup" name="password" type="password" required className="pl-10"/>
+                        <Input id="password-signup" name="password-signup" type="password" required className="pl-10"/>
                     </div>
                 </div>
               </CardContent>
