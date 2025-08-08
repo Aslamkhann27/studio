@@ -9,10 +9,11 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Briefcase, MapPin, Search, Clock, Users, IndianRupee, ArrowDownUp, Laptop } from 'lucide-react';
+import { Briefcase, MapPin, Search, Clock, Users, IndianRupee, ArrowDownUp, Laptop, LogIn } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Slider } from '@/components/ui/slider';
 import { getDistance } from '@/lib/utils';
+import Link from 'next/link';
 
 export default function Home() {
   const [workers, setWorkers] = useState<Worker[]>([]);
@@ -120,16 +121,24 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center bg-background font-body p-4 sm:p-6 lg:p-8">
       <div className="w-full max-w-7xl">
-        <header className="text-center mb-8">
-          <div className="inline-flex items-center gap-2">
-            <Briefcase className="w-8 h-8 text-primary" />
-            <h1 className="text-4xl sm:text-5xl font-bold text-primary-dark font-headline">
-              Local Labor Now
-            </h1>
+        <header className="flex justify-between items-center mb-8">
+          <div className="text-center">
+            <div className="inline-flex items-center gap-2">
+              <Briefcase className="w-8 h-8 text-primary" />
+              <h1 className="text-4xl sm:text-5xl font-bold text-primary-dark font-headline">
+                Local Labor Now
+              </h1>
+            </div>
+            <p className="text-muted-foreground mt-2 text-lg">
+              Find trusted blue-collar and remote workers in your area.
+            </p>
           </div>
-          <p className="text-muted-foreground mt-2 text-lg">
-            Find trusted blue-collar and remote workers in your area.
-          </p>
+           <Button asChild variant="outline">
+            <Link href="/login">
+              <LogIn className="mr-2 h-4 w-4" />
+              Login / Sign Up
+            </Link>
+          </Button>
         </header>
 
         <Card className="mb-8 shadow-lg">
