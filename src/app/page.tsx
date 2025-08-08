@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useMemo } from 'react';
@@ -9,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Briefcase, MapPin, Search, Clock, Users, IndianRupee, ArrowDownUp, Laptop, LogIn, LogOut } from 'lucide-react';
+import { Briefcase, MapPin, Search, Clock, Users, IndianRupee, ArrowDownUp, Laptop, LogIn, LogOut, User } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Slider } from '@/components/ui/slider';
 import { getDistance } from '@/lib/utils';
@@ -182,23 +183,23 @@ export default function Home() {
               Find trusted blue-collar and remote workers in your area.
             </p>
           </div>
-          {user ? (
-             <DropdownMenu>
+           {user ? (
+            <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-10 w-10 rounded-full">
                   <Avatar>
                     <AvatarImage src={user.photoURL || undefined} alt={user.displayName || 'User'} />
-                    <AvatarFallback>{user.displayName?.charAt(0).toUpperCase()}</AvatarFallback>
+                    <AvatarFallback>{user.displayName ? user.displayName.charAt(0).toUpperCase() : <User />}</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-56" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">{user.displayName}</p>
-                    <p className="text-xs leading-none text-muted-foreground">
+                    <p className="text-sm font-medium leading-none">{user.displayName || 'User'}</p>
+                    {user.email && <p className="text-xs leading-none text-muted-foreground">
                       {user.email}
-                    </p>
+                    </p>}
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
@@ -357,3 +358,5 @@ export default function Home() {
     </main>
   );
 }
+
+    
