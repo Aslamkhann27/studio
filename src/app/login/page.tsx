@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Briefcase, Key, Mail, User, ArrowLeft } from "lucide-react";
 import Link from 'next/link';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -41,11 +42,12 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginPage() {
 
   const [isLoading, setIsLoading] = useState(false);
+  const [userType, setUserType] = useState('hirer');
 
   const handleGoogleSignIn = () => {
     setIsLoading(true);
     // Mock Google sign-in
-    console.log('Attempting Google Sign-in');
+    console.log('Attempting Google Sign-in with user type:', userType);
     setTimeout(() => {
         alert('Google Sign-in clicked! (This is a mock action)');
         setIsLoading(false);
@@ -56,7 +58,7 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
      // Mock Auth action
-    console.log(`Attempting ${action}`);
+    console.log(`Attempting ${action} as ${userType}`);
     setTimeout(() => {
         alert(`${action === 'signin' ? 'Sign-in' : 'Sign-up'} clicked! (This is a mock action)`);
         setIsLoading(false);
@@ -129,11 +131,29 @@ export default function LoginPage() {
               <CardHeader>
                 <CardTitle>Sign Up</CardTitle>
                 <CardDescription>
-                  Create an account to start hiring today.
+                  Create an account to start hiring or find work.
                 </CardDescription>
               </CardHeader>
                <form onSubmit={handleAuthAction('signup')}>
               <CardContent className="space-y-4">
+                 <div className="space-y-3">
+                    <Label>I want to:</Label>
+                    <RadioGroup defaultValue="hirer" className="grid grid-cols-2 gap-4" onValueChange={setUserType}>
+                        <div>
+                            <RadioGroupItem value="hirer" id="hirer" className="peer sr-only" />
+                            <Label htmlFor="hirer" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                Hire Workers
+                            </Label>
+                        </div>
+
+                         <div>
+                            <RadioGroupItem value="worker" id="worker" className="peer sr-only" />
+                            <Label htmlFor="worker" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                Find a Job
+                            </Label>
+                        </div>
+                    </RadioGroup>
+                </div>
                 <div className="space-y-2">
                     <Label htmlFor="name-signup">Full Name</Label>
                     <div className="relative">
@@ -173,3 +193,5 @@ export default function LoginPage() {
     </main>
   );
 }
+
+    
