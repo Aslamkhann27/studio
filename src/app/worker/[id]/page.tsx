@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useParams, notFound } from 'next/navigation';
@@ -7,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Star, MapPin, Clock, Phone, PersonStanding, Briefcase, Award, MessageSquare } from 'lucide-react';
+import { Star, MapPin, Clock, Phone, Award, MessageSquare, Briefcase } from 'lucide-react';
 import Link from 'next/link';
 
 const RatingStars = ({ rating }: { rating: number }) => {
@@ -68,20 +69,20 @@ export default function WorkerProfilePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Left Column */}
             <div className="md:col-span-1 space-y-6">
-                <Card className="overflow-hidden">
+                <Card className="overflow-hidden shadow-lg">
                      <Image
                         src={worker.photoUrl}
                         alt={`Profile photo of ${worker.name}`}
                         width={400}
                         height={400}
-                        className="object-cover w-full h-auto"
+                        className="object-cover w-full h-auto aspect-square"
                         data-ai-hint="person portrait"
                     />
-                    <CardHeader>
+                    <CardHeader className="p-4">
                         <CardTitle className="text-3xl font-bold">{worker.name}</CardTitle>
                         <p className="text-lg text-muted-foreground">{worker.jobType}</p>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="p-4 pt-0">
                         <RatingStars rating={worker.rating} />
                     </CardContent>
                 </Card>
@@ -102,7 +103,7 @@ export default function WorkerProfilePage() {
                     <CardFooter>
                          <Button asChild className="w-full">
                             <a href={`tel:${worker.phone}`}>
-                                <Phone className="mr-2" />
+                                <Phone className="mr-2 h-4 w-4" />
                                 Contact Now (₹{worker.hourlyRate}/hr)
                             </a>
                         </Button>

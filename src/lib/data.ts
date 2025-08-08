@@ -1,3 +1,4 @@
+
 import type { Worker } from './types';
 
 export const jobTypes: string[] = [
@@ -18,7 +19,7 @@ export const mockWorkers: Worker[] = [
   {
     id: '1',
     name: 'Rajesh Kumar',
-    photoUrl: 'https://placehold.co/400x300.png',
+    photoUrl: 'https://placehold.co/400x400.png',
     jobType: 'Electrician',
     location: 'Sector 62, Noida',
     city: 'Noida',
@@ -38,7 +39,7 @@ export const mockWorkers: Worker[] = [
   {
     id: '2',
     name: 'Sanjay Singh',
-    photoUrl: 'https://placehold.co/400x300.png',
+    photoUrl: 'https://placehold.co/400x400.png',
     jobType: 'Plumber',
     location: 'Sohna Road, Gurugram',
     city: 'Gurugram',
@@ -55,7 +56,7 @@ export const mockWorkers: Worker[] = [
   {
     id: '3',
     name: 'Anil Yadav',
-    photoUrl: 'https://placehold.co/400x300.png',
+    photoUrl: 'https://placehold.co/400x400.png',
     jobType: 'Carpenter',
     location: 'Kavi Nagar, Ghaziabad',
     city: 'Ghaziabad',
@@ -72,7 +73,7 @@ export const mockWorkers: Worker[] = [
   {
     id: '4',
     name: 'Pawan Sharma',
-    photoUrl: 'https://placehold.co/400x300.png',
+    photoUrl: 'https://placehold.co/400x400.png',
     jobType: 'Painter',
     location: 'Lajpat Nagar, New Delhi',
     city: 'New Delhi',
@@ -89,7 +90,7 @@ export const mockWorkers: Worker[] = [
   {
     id: '5',
     name: 'Manoj Kumar',
-    photoUrl: 'https://placehold.co/400x300.png',
+    photoUrl: 'https://placehold.co/400x400.png',
     jobType: 'Handyman',
     location: 'Faridabad NIT, Faridabad',
     city: 'Faridabad',
@@ -106,7 +107,7 @@ export const mockWorkers: Worker[] = [
   {
     id: '6',
     name: 'Sunita Devi',
-    photoUrl: 'https://placehold.co/400x300.png',
+    photoUrl: 'https://placehold.co/400x400.png',
     jobType: 'Cleaner',
     location: 'Saket, New Delhi',
     city: 'New Delhi',
@@ -123,7 +124,7 @@ export const mockWorkers: Worker[] = [
   {
     id: '7',
     name: 'Rakesh Verma',
-    photoUrl: 'https://placehold.co/400x300.png',
+    photoUrl: 'https://placehold.co/400x400.png',
     jobType: 'Mason',
     location: 'Asola, New Delhi',
     city: 'New Delhi',
@@ -140,7 +141,7 @@ export const mockWorkers: Worker[] = [
   {
     id: '8',
     name: 'Deepak Kumar',
-    photoUrl: 'https://placehold.co/400x300.png',
+    photoUrl: 'https://placehold.co/400x400.png',
     jobType: 'Labour',
     location: 'Aya Nagar, New Delhi',
     city: 'New Delhi',
