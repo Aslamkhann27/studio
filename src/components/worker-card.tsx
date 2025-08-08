@@ -3,11 +3,12 @@ import type { Worker } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Star, MapPin, Clock, Phone } from 'lucide-react';
+import { Star, MapPin, Clock, Phone, PersonStanding } from 'lucide-react';
+import { getDistance } from '@/lib/utils';
 
 interface WorkerCardProps {
   worker: Worker;
-  availabilityFilter: string;
+  userCoords: { lat: number; lng: number } | null;
 }
 
 const RatingStars = ({ rating }: { rating: number }) => {
@@ -27,8 +28,22 @@ const RatingStars = ({ rating }: { rating: number }) => {
   );
 };
 
-export default function WorkerCard({ worker, availabilityFilter }: WorkerCardProps) {
-  const isAvailableInTime = availabilityFilter !== 'any' && worker.availableInMinutes <= parseInt(availabilityFilter);
+const formatArrivalTime = (minutes: number) => {
+    if (minutes === 0) return 'Available now';
+    if (minutes < 60) return `Arrives in ${minutes} min`;
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    if (hours < 24) {
+      return `Arrives in ~${hours}h ${remainingMinutes > 0 ? `${remainingMinutes}m` : ''}`.trim();
+    }
+    const days = Math.floor(hours / 24);
+    return `Arrives in ~${days}d`;
+}
+
+
+export default function WorkerCard({ worker, userCoords }: WorkerCardProps) {
+  
+  const distance = userCoords ? getDistance(userCoords, worker.coords) : null;
 
   return (
     <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
@@ -43,23 +58,30 @@ export default function WorkerCard({ worker, availabilityFilter }: WorkerCardPro
         />
         <Badge variant="secondary" className="absolute top-2 right-2">{worker.jobType}</Badge>
       </CardHeader>
-      <CardContent className="p-4 flex-grow">
-        <h3 className="text-lg font-bold font-headline truncate">{worker.name}</h3>
-        <div className="flex items-center justify-between mt-1">
+      <CardContent className="p-4 flex-grow space-y-2">
+        <div className="flex items-center justify-between">
+            <h3 className="text-lg font-bold font-headline truncate">{worker.name}</h3>
             <RatingStars rating={worker.rating} />
-            {isAvailableInTime && (
-                <Badge className="bg-green-100 text-green-800 border-green-200">
-                    <Clock className="mr-1 h-3 w-3" />
-                    Available
-                </Badge>
+        </div>
+        
+        <div className="text-sm text-muted-foreground space-y-1">
+            <div className="flex items-center gap-1.5">
+              <Clock className="h-4 w-4 shrink-0 text-primary" />
+              <span>{formatArrivalTime(worker.availableInMinutes)}</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <MapPin className="h-4 w-4 shrink-0 text-primary" />
+              <span>{worker.location}</span>
+            </div>
+             {distance !== null && (
+                <div className="flex items-center gap-1.5">
+                    <PersonStanding className="h-4 w-4 shrink-0 text-primary" />
+                    <span>{distance.toFixed(1)} km away</span>
+                </div>
             )}
         </div>
-        <p className="text-sm text-muted-foreground mt-2 flex items-center gap-1">
-          <MapPin className="h-4 w-4 shrink-0" />
-          {worker.location}
-        </p>
       </CardContent>
-      <CardFooter className="p-4 pt-0 flex justify-between items-center bg-gray-50/50">
+      <CardFooter className="p-4 pt-0 flex justify-between items-center bg-gray-50/50 mt-auto">
         <p className="text-lg font-semibold text-primary">
           ${worker.hourlyRate}
           <span className="text-xs font-normal text-muted-foreground">/hr</span>

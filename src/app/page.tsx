@@ -18,18 +18,39 @@ export default function Home() {
   
   const [searchTerm, setSearchTerm] = useState('');
   const [location, setLocation] = useState('');
-  const [availability, setAvailability] = useState('any'); // '30', '60', '120', 'any'
+  const [availability, setAvailability] = useState('any'); // '10', '30', '60', '120', '1440', '10080', 'any'
 
   const [appliedSearchTerm, setAppliedSearchTerm] = useState('');
+  const [userCoords, setUserCoords] = useState<{lat: number; lng: number} | null>(null);
 
   const handleSearch = () => {
     setIsLoading(true);
     setAppliedSearchTerm(searchTerm);
     // In a real app, you might trigger a new fetch here.
-    // For this mock version, filtering happens in useEffect.
+    // For this mock version, filtering happens in useMemo.
   };
 
   useEffect(() => {
+    // Get user's location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setUserCoords({
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          });
+        },
+        (error) => {
+          console.error("Error getting user location:", error);
+          // Default to a central location if permission is denied
+          setUserCoords({ lat: 34.0522, lng: -118.2437 }); 
+        }
+      );
+    } else {
+       // Default to a central location if geolocation is not supported
+       setUserCoords({ lat: 34.0522, lng: -118.2437 });
+    }
+
     // Simulate initial data load
     setTimeout(() => {
         setWorkers(mockWorkers);
@@ -149,7 +170,7 @@ export default function Home() {
         ) : filteredWorkers.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredWorkers.map(worker => (
-              <WorkerCard key={worker.id} worker={worker} availabilityFilter={availability}/>
+              <WorkerCard key={worker.id} worker={worker} userCoords={userCoords} />
             ))}
           </div>
         ) : (
