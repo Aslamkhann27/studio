@@ -9,9 +9,10 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Briefcase, MapPin, Search, Clock, Users, IndianRupee } from 'lucide-react';
+import { Briefcase, MapPin, Search, Clock, Users, IndianRupee, ArrowDownUp } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Slider } from '@/components/ui/slider';
+import { getDistance } from '@/lib/utils';
 
 export default function Home() {
   const [workers, setWorkers] = useState<Worker[]>([]);
@@ -21,6 +22,7 @@ export default function Home() {
   const [location, setLocation] = useState('');
   const [availability, setAvailability] = useState('any');
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
+  const [sortBy, setSortBy] = useState('rating');
 
   const [appliedSearchTerm, setAppliedSearchTerm] = useState('');
   const [appliedPriceRange, setAppliedPriceRange] = useState<[number, number]>([0, 1000]);
@@ -62,17 +64,37 @@ export default function Home() {
     }, 1000);
   }, []);
 
-  const filteredWorkers = useMemo(() => {
-    return workers
+  const filteredAndSortedWorkers = useMemo(() => {
+    let filtered = workers
       .filter(worker => {
         const searchTermMatch = appliedSearchTerm === '' || worker.jobType.toLowerCase().includes(appliedSearchTerm.toLowerCase());
         const locationMatch = location === '' || worker.city.toLowerCase().includes(location.toLowerCase()) || worker.pincode.includes(location);
         const availabilityMatch = availability === 'any' || worker.availableInMinutes <= parseInt(availability);
         const priceMatch = worker.hourlyRate >= appliedPriceRange[0] && worker.hourlyRate <= appliedPriceRange[1];
         return searchTermMatch && locationMatch && availabilityMatch && priceMatch;
-      })
-      .sort((a, b) => a.rating > b.rating ? -1 : 1); // Mock sorting by rating
-  }, [workers, appliedSearchTerm, location, availability, appliedPriceRange]);
+      });
+
+    return filtered.sort((a, b) => {
+      switch (sortBy) {
+        case 'price-asc':
+          return a.hourlyRate - b.hourlyRate;
+        case 'price-desc':
+          return b.hourlyRate - a.hourlyRate;
+        case 'time':
+          return a.availableInMinutes - b.availableInMinutes;
+        case 'distance':
+          if (userCoords) {
+            const distA = getDistance(userCoords, a.coords);
+            const distB = getDistance(userCoords, b.coords);
+            return distA - distB;
+          }
+          return 0;
+        case 'rating':
+        default:
+          return b.rating - a.rating;
+      }
+    });
+  }, [workers, appliedSearchTerm, location, availability, appliedPriceRange, sortBy, userCoords]);
   
   useEffect(() => {
       // Simulate network delay for filtering
@@ -81,7 +103,7 @@ export default function Home() {
           setIsLoading(false);
       }, 500);
       return () => clearTimeout(timer);
-  }, [appliedSearchTerm, location, availability, appliedPriceRange]);
+  }, [appliedSearchTerm, location, availability, appliedPriceRange, sortBy]);
 
 
   const updateJobTypeFromSuggestion = (newJobType: string) => {
@@ -189,12 +211,32 @@ export default function Home() {
                     </Card>
                 ))}
             </div>
-        ) : filteredWorkers.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredWorkers.map(worker => (
-              <WorkerCard key={worker.id} worker={worker} userCoords={userCoords} />
-            ))}
-          </div>
+        ) : filteredAndSortedWorkers.length > 0 ? (
+          <>
+            <div className="flex justify-between items-center mb-4">
+                <p className="text-sm text-muted-foreground">
+                    Found {filteredAndSortedWorkers.length} workers
+                </p>
+                <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger className="w-auto sm:w-[200px]">
+                        <ArrowDownUp className="h-4 w-4 mr-2" />
+                        <SelectValue placeholder="Sort by" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="rating">Best Match</SelectItem>
+                        <SelectItem value="price-asc">Price: Low to High</SelectItem>
+                        <SelectItem value="price-desc">Price: High to Low</SelectItem>
+                        <SelectItem value="time">Fastest Arrival</SelectItem>
+                        <SelectItem value="distance">Closest Distance</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {filteredAndSortedWorkers.map(worker => (
+                <WorkerCard key={worker.id} worker={worker} userCoords={userCoords} />
+                ))}
+            </div>
+          </>
         ) : (
           <div className="text-center py-16">
             <Users className="mx-auto h-12 w-12 text-muted-foreground" />
