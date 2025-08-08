@@ -51,7 +51,6 @@ export default function LoginPage() {
 
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
-    console.log('Attempting Google Sign-in with user type:', userType);
     const provider = new GoogleAuthProvider();
     try {
       const result = await signInWithPopup(auth, provider);
@@ -80,20 +79,23 @@ export default function LoginPage() {
     const password = (form.elements.namedItem('password') as HTMLInputElement).value;
     
     try {
+        let userCredential;
         if (action === 'signin') {
-            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            userCredential = await signInWithEmailAndPassword(auth, email, password);
             toast({
                 title: 'Sign in successful!',
                 description: `Welcome back! You're signed in as a ${userType}.`,
             });
         } else {
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            userCredential = await createUserWithEmailAndPassword(auth, email, password);
             toast({
                 title: 'Account created!',
                 description: `Welcome! Your account has been created as a ${userType}.`,
             });
         }
-        router.push('/');
+        if (userCredential.user) {
+          router.push('/');
+        }
     } catch (error: any) {
          toast({
             title: 'Uh oh! Something went wrong.',
@@ -254,3 +256,5 @@ export default function LoginPage() {
     </main>
   );
 }
+
+    
