@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Star, MapPin, Clock, Phone, Award, MessageSquare, Briefcase, MessageCircle } from 'lucide-react';
+import { Star, MapPin, Clock, Phone, Award, MessageSquare, Briefcase, MessageCircle, Laptop } from 'lucide-react';
 import Link from 'next/link';
 
 const RatingStars = ({ rating }: { rating: number }) => {
@@ -49,6 +49,8 @@ export default function WorkerProfilePage() {
   if (!worker) {
     notFound();
   }
+  
+  const isRemote = worker.workMode === 'remote';
 
   return (
     <div className="bg-background min-h-screen">
@@ -92,13 +94,15 @@ export default function WorkerProfilePage() {
                     </CardHeader>
                     <CardContent className="space-y-3">
                          <div className="flex items-center gap-3">
-                            <MapPin className="h-5 w-5 shrink-0 text-primary" />
-                            <span className="text-muted-foreground">{worker.location}</span>
+                            {isRemote ? <Laptop className="h-5 w-5 shrink-0 text-primary" /> : <MapPin className="h-5 w-5 shrink-0 text-primary" />}
+                            <span className="text-muted-foreground">{isRemote ? `Remote (${worker.city})` : worker.location}</span>
                         </div>
-                        <div className="flex items-center gap-3">
-                            <Clock className="h-5 w-5 shrink-0 text-primary" />
-                            <span className="text-muted-foreground">{formatArrivalTime(worker.availableInMinutes)}</span>
-                        </div>
+                         {!isRemote && (
+                             <div className="flex items-center gap-3">
+                                <Clock className="h-5 w-5 shrink-0 text-primary" />
+                                <span className="text-muted-foreground">{formatArrivalTime(worker.availableInMinutes)}</span>
+                            </div>
+                         )}
                          <div className="flex items-center gap-3">
                            <Phone className="h-5 w-5 shrink-0 text-primary" />
                            <span className="text-muted-foreground">₹{worker.hourlyRate}/hr</span>
@@ -128,6 +132,9 @@ export default function WorkerProfilePage() {
                         <CardTitle className="text-xl">Details</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
+                        <div className="flex items-start gap-3">
+                            <Badge variant={worker.workMode === 'remote' ? 'secondary' : 'outline'} className="capitalize">{worker.workMode}</Badge>
+                        </div>
                         <div className="flex items-center gap-3">
                             <Award className="h-5 w-5 text-primary" />
                             <span className="font-semibold">{worker.experience} years of experience</span>

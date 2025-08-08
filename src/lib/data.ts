@@ -12,7 +12,9 @@ export const jobTypes: string[] = [
   'Mover',
   'Labour',
   'Welder',
-  'Mason'
+  'Mason',
+  'Web Developer',
+  'Graphic Designer'
 ];
 
 export const mockWorkers: Worker[] = [
@@ -35,6 +37,7 @@ export const mockWorkers: Worker[] = [
       { reviewer: 'Sunita', comment: 'Reached on time and fixed the issue quickly.', rating: 4.5 },
     ],
     coords: { lat: 28.6256, lng: 77.3732 },
+    workMode: 'on-site',
   },
   {
     id: '2',
@@ -52,6 +55,7 @@ export const mockWorkers: Worker[] = [
     skills: ['Leak detection', 'Pipe installation', 'Water heater repair'],
     reviews: [{ reviewer: 'Priya', comment: 'Excellent work, very professional.', rating: 5 }],
     coords: { lat: 28.4035, lng: 77.0405 },
+    workMode: 'on-site',
   },
   {
     id: '3',
@@ -69,6 +73,7 @@ export const mockWorkers: Worker[] = [
     skills: ['Furniture making', 'Door installation', 'Wooden polishing'],
     reviews: [{ reviewer: 'Rohan', comment: 'Built a beautiful wardrobe for us.', rating: 5 }],
     coords: { lat: 28.6724, lng: 77.4433 },
+    workMode: 'on-site',
   },
   {
     id: '4',
@@ -86,6 +91,7 @@ export const mockWorkers: Worker[] = [
     skills: ['Interior painting', 'Exterior painting', 'Wall textures'],
     reviews: [],
     coords: { lat: 28.5676, lng: 77.2445 },
+    workMode: 'on-site',
   },
   {
     id: '5',
@@ -103,6 +109,7 @@ export const mockWorkers: Worker[] = [
     skills: ['General repairs', 'Drilling', 'Minor plumbing'],
     reviews: [{ reviewer: 'Geeta', comment: 'Very helpful and can fix anything!', rating: 5 }],
     coords: { lat: 28.4125, lng: 77.3180 },
+    workMode: 'hybrid',
   },
   {
     id: '6',
@@ -120,6 +127,7 @@ export const mockWorkers: Worker[] = [
     skills: ['Home cleaning', 'Office cleaning', 'Deep cleaning'],
     reviews: [],
     coords: { lat: 28.5283, lng: 77.2109 },
+    workMode: 'on-site',
   },
   {
     id: '7',
@@ -137,6 +145,7 @@ export const mockWorkers: Worker[] = [
     skills: ['Brickwork', 'Plastering', 'Tiling'],
     reviews: [{ reviewer: 'Vikram', comment: 'Solid construction work.', rating: 5 }],
     coords: { lat: 28.4831, lng: 77.2023 },
+    workMode: 'on-site',
   },
   {
     id: '8',
@@ -154,5 +163,42 @@ export const mockWorkers: Worker[] = [
     skills: ['Loading/Unloading', 'Construction site help', 'General assistance'],
     reviews: [{ reviewer: 'Contractor ji', comment: 'Hardworking and reliable.', rating: 5 }],
     coords: { lat: 28.4729, lng: 77.1245 },
+    workMode: 'on-site',
+  },
+   {
+    id: '9',
+    name: 'Priya Sharma',
+    photoUrl: 'https://placehold.co/400x400.png',
+    jobType: 'Web Developer',
+    location: 'Work from Home',
+    city: 'Bengaluru',
+    pincode: '560001',
+    hourlyRate: 800,
+    rating: 4.9,
+    phone: '9876543218',
+    availableInMinutes: 0,
+    experience: 6,
+    skills: ['React', 'Node.js', 'Next.js', 'TypeScript'],
+    reviews: [{ reviewer: 'Startup Inc.', comment: 'Built our MVP in record time. Highly recommended!', rating: 5 }],
+    coords: { lat: 12.9716, lng: 77.5946 },
+    workMode: 'remote',
+  },
+  {
+    id: '10',
+    name: 'Amit Singh',
+    photoUrl: 'https://placehold.co/400x400.png',
+    jobType: 'Graphic Designer',
+    location: 'Work from Home',
+    city: 'Pune',
+    pincode: '411001',
+    hourlyRate: 700,
+    rating: 4.8,
+    phone: '9876543219',
+    availableInMinutes: 0,
+    experience: 8,
+    skills: ['Logo Design', 'Branding', 'Illustrator', 'Photoshop'],
+    reviews: [{ reviewer: 'Marketing Agency', comment: 'Creative and fast. A pleasure to work with.', rating: 5 }],
+    coords: { lat: 18.5204, lng: 73.8567 },
+    workMode: 'remote',
   },
 ];

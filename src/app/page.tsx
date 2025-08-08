@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Briefcase, MapPin, Search, Clock, Users, IndianRupee, ArrowDownUp } from 'lucide-react';
+import { Briefcase, MapPin, Search, Clock, Users, IndianRupee, ArrowDownUp, Laptop } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Slider } from '@/components/ui/slider';
 import { getDistance } from '@/lib/utils';
@@ -21,6 +21,7 @@ export default function Home() {
   const [searchTerm, setSearchTerm] = useState('');
   const [location, setLocation] = useState('');
   const [availability, setAvailability] = useState('any');
+  const [workMode, setWorkMode] = useState<'all' | 'on-site' | 'remote'>('all');
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
   const [sortBy, setSortBy] = useState('rating');
 
@@ -71,7 +72,8 @@ export default function Home() {
         const locationMatch = location === '' || worker.city.toLowerCase().includes(location.toLowerCase()) || worker.pincode.includes(location);
         const availabilityMatch = availability === 'any' || worker.availableInMinutes <= parseInt(availability);
         const priceMatch = worker.hourlyRate >= appliedPriceRange[0] && worker.hourlyRate <= appliedPriceRange[1];
-        return searchTermMatch && locationMatch && availabilityMatch && priceMatch;
+        const workModeMatch = workMode === 'all' || worker.workMode === workMode || worker.workMode === 'hybrid';
+        return searchTermMatch && locationMatch && availabilityMatch && priceMatch && workModeMatch;
       });
 
     return filtered.sort((a, b) => {
@@ -81,9 +83,13 @@ export default function Home() {
         case 'price-desc':
           return b.hourlyRate - a.hourlyRate;
         case 'time':
+           if (a.workMode === 'remote') return 1;
+           if (b.workMode === 'remote') return -1;
           return a.availableInMinutes - b.availableInMinutes;
         case 'distance':
           if (userCoords) {
+            if (a.workMode === 'remote') return 1;
+            if (b.workMode === 'remote') return -1;
             const distA = getDistance(userCoords, a.coords);
             const distB = getDistance(userCoords, b.coords);
             return distA - distB;
@@ -94,7 +100,7 @@ export default function Home() {
           return b.rating - a.rating;
       }
     });
-  }, [workers, appliedSearchTerm, location, availability, appliedPriceRange, sortBy, userCoords]);
+  }, [workers, appliedSearchTerm, location, availability, appliedPriceRange, sortBy, userCoords, workMode]);
   
   useEffect(() => {
       // Simulate network delay for filtering
@@ -103,7 +109,7 @@ export default function Home() {
           setIsLoading(false);
       }, 500);
       return () => clearTimeout(timer);
-  }, [appliedSearchTerm, location, availability, appliedPriceRange, sortBy]);
+  }, [appliedSearchTerm, location, availability, appliedPriceRange, sortBy, workMode]);
 
 
   const updateJobTypeFromSuggestion = (newJobType: string) => {
@@ -122,7 +128,7 @@ export default function Home() {
             </h1>
           </div>
           <p className="text-muted-foreground mt-2 text-lg">
-            Find trusted blue-collar workers in your area.
+            Find trusted blue-collar and remote workers in your area.
           </p>
         </header>
 
@@ -134,7 +140,7 @@ export default function Home() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 items-end">
               <div className="space-y-2">
                 <label htmlFor="search-job" className="text-sm font-medium text-muted-foreground">Job Type</label>
                 <div className="relative">
@@ -150,26 +156,20 @@ export default function Home() {
                 </div>
               </div>
               <div className="space-y-2">
-                 <label htmlFor="availability" className="text-sm font-medium text-muted-foreground">Available Within</label>
-                 <Select value={availability} onValueChange={setAvailability}>
-                   <SelectTrigger id="availability" className="w-full">
-                    <Clock className="h-5 w-5 text-muted-foreground mr-2"/>
-                    <SelectValue placeholder="Select time" />
+                 <label htmlFor="work-mode" className="text-sm font-medium text-muted-foreground">Work Mode</label>
+                 <Select value={workMode} onValueChange={(value) => setWorkMode(value as any)}>
+                   <SelectTrigger id="work-mode" className="w-full">
+                    <Laptop className="h-5 w-5 text-muted-foreground mr-2"/>
+                    <SelectValue placeholder="Select work mode" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="any">Any Time</SelectItem>
-                    <SelectItem value="10">10 minutes</SelectItem>
-                    <SelectItem value="30">30 minutes</SelectItem>
-                    <SelectItem value="60">1 hour</SelectItem>
-                    <SelectItem value="120">2 hours</SelectItem>
-                    <SelectItem value="240">4 hours</SelectItem>
-                    <SelectItem value="480">8 hours</SelectItem>
-                    <SelectItem value="1440">1 day</SelectItem>
-                    <SelectItem value="10080">1 week</SelectItem>
+                    <SelectItem value="all">All</SelectItem>
+                    <SelectItem value="on-site">On-site</SelectItem>
+                    <SelectItem value="remote">Remote</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
-               <div className="space-y-2">
+               <div className="space-y-2 lg:col-span-2">
                  <label htmlFor="price-range" className="text-sm font-medium text-muted-foreground">Price Range (₹/hr)</label>
                  <div className='pt-2'>
                     <Slider

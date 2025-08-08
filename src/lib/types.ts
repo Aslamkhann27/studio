@@ -17,4 +17,5 @@ export interface Worker {
     lat: number;
     lng: number;
   };
+  workMode: 'on-site' | 'remote' | 'hybrid';
 }
