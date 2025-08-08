@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Star, MapPin, Clock, Phone, PersonStanding } from 'lucide-react';
 import { getDistance } from '@/lib/utils';
+import Link from 'next/link';
 
 interface WorkerCardProps {
   worker: Worker;
@@ -47,53 +48,53 @@ export default function WorkerCard({ worker, userCoords }: WorkerCardProps) {
   const distance = userCoords ? getDistance(userCoords, worker.coords) : null;
 
   return (
-    <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
-      <CardHeader className="p-0 relative">
-        <Image
-          src={worker.photoUrl}
-          alt={`Profile photo of ${worker.name}`}
-          width={400}
-          height={300}
-          className="object-cover w-full h-48"
-          data-ai-hint="person portrait"
-        />
-        <Badge variant="secondary" className="absolute top-2 right-2">{worker.jobType}</Badge>
-      </CardHeader>
-      <CardContent className="p-4 flex-grow space-y-2">
-        <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold font-headline truncate">{worker.name}</h3>
-            <RatingStars rating={worker.rating} />
-        </div>
-        
-        <div className="text-sm text-muted-foreground space-y-1">
-            <div className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 shrink-0 text-primary" />
-              <span>{formatArrivalTime(worker.availableInMinutes)}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 shrink-0 text-primary" />
-              <span>{worker.location}</span>
-            </div>
-             {distance !== null && (
-                <div className="flex items-center gap-1.5">
-                    <PersonStanding className="h-4 w-4 shrink-0 text-primary" />
-                    <span>{distance.toFixed(1)} km away</span>
+     <Link href={`/worker/${worker.id}`} className="block">
+        <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 h-full">
+            <CardHeader className="p-0 relative">
+                <Image
+                src={worker.photoUrl}
+                alt={`Profile photo of ${worker.name}`}
+                width={400}
+                height={300}
+                className="object-cover w-full h-48"
+                data-ai-hint="person portrait"
+                />
+                <Badge variant="secondary" className="absolute top-2 right-2">{worker.jobType}</Badge>
+            </CardHeader>
+            <CardContent className="p-4 flex-grow space-y-2">
+                <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-bold font-headline truncate">{worker.name}</h3>
+                    <RatingStars rating={worker.rating} />
                 </div>
-            )}
-        </div>
-      </CardContent>
-      <CardFooter className="p-4 pt-0 flex justify-between items-center bg-gray-50/50 mt-auto">
-        <p className="text-lg font-semibold text-primary">
-          ₹{worker.hourlyRate}
-          <span className="text-xs font-normal text-muted-foreground">/hr</span>
-        </p>
-        <Button asChild size="sm">
-          <a href={`tel:${worker.phone}`}>
-            <Phone className="mr-2 h-4 w-4" />
-            Contact
-          </a>
-        </Button>
-      </CardFooter>
-    </Card>
+                
+                <div className="text-sm text-muted-foreground space-y-1">
+                    <div className="flex items-center gap-1.5">
+                    <Clock className="h-4 w-4 shrink-0 text-primary" />
+                    <span>{formatArrivalTime(worker.availableInMinutes)}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                    <MapPin className="h-4 w-4 shrink-0 text-primary" />
+                    <span>{worker.location}</span>
+                    </div>
+                    {distance !== null && (
+                        <div className="flex items-center gap-1.5">
+                            <PersonStanding className="h-4 w-4 shrink-0 text-primary" />
+                            <span>{distance.toFixed(1)} km away</span>
+                        </div>
+                    )}
+                </div>
+            </CardContent>
+            <CardFooter className="p-4 pt-0 flex justify-between items-center bg-gray-50/50 mt-auto">
+                <p className="text-lg font-semibold text-primary">
+                ₹{worker.hourlyRate}
+                <span className="text-xs font-normal text-muted-foreground">/hr</span>
+                </p>
+                <Button size="sm" onClick={(e) => { e.preventDefault(); window.location.href = `tel:${worker.phone}`; }}>
+                    <Phone className="mr-2 h-4 w-4" />
+                    Contact
+                </Button>
+            </CardFooter>
+        </Card>
+    </Link>
   );
 }

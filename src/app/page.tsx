@@ -43,12 +43,12 @@ export default function Home() {
         (error) => {
           console.error("Error getting user location:", error);
           // Default to a central location if permission is denied
-          setUserCoords({ lat: 34.0522, lng: -118.2437 }); 
+          setUserCoords({ lat: 28.6139, lng: 77.2090 }); 
         }
       );
     } else {
        // Default to a central location if geolocation is not supported
-       setUserCoords({ lat: 34.0522, lng: -118.2437 });
+       setUserCoords({ lat: 28.6139, lng: 77.2090 });
     }
 
     // Simulate initial data load
@@ -161,7 +161,7 @@ export default function Home() {
                             <Skeleton className="h-4 w-1/2 mb-4" />
                             <div className="flex justify-between items-center">
                                 <Skeleton className="h-5 w-1/4" />
-                                <Skeleton className="h-5 w-1/3" />
+                                <Skeleton className="h-10 w-1/3" />
                             </div>
                         </CardContent>
                     </Card>
