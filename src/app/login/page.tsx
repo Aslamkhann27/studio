@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Briefcase, Key, Mail, User, ArrowLeft } from "lucide-react";
 import Link from 'next/link';
 import { auth } from '@/lib/firebase';
-import { GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 
@@ -33,7 +33,7 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <path
       fill="#4CAF50"
       d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-5.657-5.657c-1.746 1.12-3.921 1.776-6.223 1.776c-3.928 0-7.382-1.921-9.498-4.83l-5.694 5.77C10.743 39.887 16.897 44 24 44z"
-    />
+    /
     <path
       fill="#1976D2"
       d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.16-4.082 5.571l5.657 5.657C42.488 34.69 44 30.057 44 24c0-1.326-.134-2.618-.389-3.917z"
@@ -85,7 +85,11 @@ export default function LoginPage() {
                 description: `Welcome back!`,
             });
         } else {
+            const name = (form.elements.namedItem('name') as HTMLInputElement).value;
             userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            if (userCredential.user) {
+                await updateProfile(userCredential.user, { displayName: name });
+            }
             toast({
                 title: 'Account created!',
                 description: `Welcome! Your account has been created.`,
@@ -180,7 +184,7 @@ export default function LoginPage() {
                     <Label htmlFor="name-signup">Full Name</Label>
                     <div className="relative">
                         <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="name-signup" placeholder="John Doe" required className="pl-10"/>
+                        <Input id="name-signup" name="name" placeholder="John Doe" required className="pl-10"/>
                     </div>
                 </div>
                 <div className="space-y-2">
