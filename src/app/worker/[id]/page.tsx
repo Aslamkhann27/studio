@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Star, MapPin, Clock, Phone, Award, MessageSquare, Briefcase } from 'lucide-react';
+import { Star, MapPin, Clock, Phone, Award, MessageSquare, Briefcase, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 
 const RatingStars = ({ rating }: { rating: number }) => {
@@ -99,12 +99,22 @@ export default function WorkerProfilePage() {
                             <Clock className="h-5 w-5 shrink-0 text-primary" />
                             <span className="text-muted-foreground">{formatArrivalTime(worker.availableInMinutes)}</span>
                         </div>
+                         <div className="flex items-center gap-3">
+                           <Phone className="h-5 w-5 shrink-0 text-primary" />
+                           <span className="text-muted-foreground">₹{worker.hourlyRate}/hr</span>
+                        </div>
                     </CardContent>
-                    <CardFooter>
+                    <CardFooter className="grid grid-cols-2 gap-4">
                          <Button asChild className="w-full">
                             <a href={`tel:${worker.phone}`}>
                                 <Phone className="mr-2 h-4 w-4" />
-                                Contact Now (₹{worker.hourlyRate}/hr)
+                                Call Now
+                            </a>
+                        </Button>
+                        <Button asChild className="w-full" variant="outline">
+                            <a href={`sms:${worker.phone}`}>
+                                <MessageCircle className="mr-2 h-4 w-4" />
+                                Message
                             </a>
                         </Button>
                     </CardFooter>
