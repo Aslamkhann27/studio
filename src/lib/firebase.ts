@@ -10,6 +10,7 @@ const firebaseConfig = {
   apiKey: 'AIzaSyCMQBw9tfKCl8AjafcGFQhfsLVnWasELXg',
   authDomain: 'local-labor-now.firebaseapp.com',
   messagingSenderId: '694759142356',
+  measurementId: 'G-XXXXXXXXXX'
 };
 
 // Initialize Firebase
