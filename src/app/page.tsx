@@ -17,7 +17,6 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   
   const [searchTerm, setSearchTerm] = useState('');
-  const [jobType, setJobType] = useState('all');
   const [location, setLocation] = useState('');
   const [availability, setAvailability] = useState('any'); // '30', '60', '120', 'any'
 
@@ -41,14 +40,13 @@ export default function Home() {
   const filteredWorkers = useMemo(() => {
     return workers
       .filter(worker => {
-        const searchTermMatch = appliedSearchTerm === '' || worker.name.toLowerCase().includes(appliedSearchTerm.toLowerCase());
-        const jobTypeMatch = jobType === 'all' || worker.jobType === jobType;
+        const searchTermMatch = appliedSearchTerm === '' || worker.jobType.toLowerCase().includes(appliedSearchTerm.toLowerCase());
         const locationMatch = location === '' || worker.city.toLowerCase().includes(location.toLowerCase()) || worker.pincode.includes(location);
         const availabilityMatch = availability === 'any' || worker.availableInMinutes <= parseInt(availability);
-        return searchTermMatch && jobTypeMatch && locationMatch && availabilityMatch;
+        return searchTermMatch && locationMatch && availabilityMatch;
       })
       .sort((a, b) => a.rating > b.rating ? -1 : 1); // Mock sorting by rating
-  }, [workers, appliedSearchTerm, jobType, location, availability]);
+  }, [workers, appliedSearchTerm, location, availability]);
   
   useEffect(() => {
       // Simulate network delay for filtering
@@ -57,13 +55,12 @@ export default function Home() {
           setIsLoading(false);
       }, 500);
       return () => clearTimeout(timer);
-  }, [appliedSearchTerm, jobType, location, availability]);
+  }, [appliedSearchTerm, location, availability]);
 
 
   const updateJobTypeFromSuggestion = (newJobType: string) => {
-    setJobType(newJobType);
-    setSearchTerm(''); // Clear search term to focus on new job type
-    setAppliedSearchTerm('');
+    setSearchTerm(newJobType);
+    setAppliedSearchTerm(newJobType);
   };
 
   return (
@@ -89,26 +86,13 @@ export default function Home() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
               <div className="space-y-2">
-                <label htmlFor="search-name" className="text-sm font-medium text-muted-foreground">Worker Name</label>
+                <label htmlFor="search-job" className="text-sm font-medium text-muted-foreground">Job Type</label>
                 <div className="relative">
-                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input id="search-name" placeholder="e.g., John Doe" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
+                   <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                  <Input id="search-job" placeholder="e.g., Electrician" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-10" />
                 </div>
-              </div>
-              <div className="space-y-2">
-                <label htmlFor="job-type" className="text-sm font-medium text-muted-foreground">Job Type</label>
-                 <Select value={jobType} onValueChange={setJobType}>
-                  <SelectTrigger id="job-type" className="w-full">
-                    <Briefcase className="h-5 w-5 text-muted-foreground mr-2"/>
-                    <SelectValue placeholder="Select job type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Jobs</SelectItem>
-                    {jobTypes.map(job => <SelectItem key={job} value={job}>{job}</SelectItem>)}
-                  </SelectContent>
-                </Select>
               </div>
               <div className="space-y-2">
                  <label htmlFor="location" className="text-sm font-medium text-muted-foreground">Location</label>
@@ -170,9 +154,9 @@ export default function Home() {
             <p className="mt-1 text-sm text-muted-foreground">
               Try adjusting your filters or search term.
             </p>
-            {jobType && jobType !== 'all' && (
+            {appliedSearchTerm && (
               <div className="mt-6">
-                 <AiSuggestions searchTerm={jobType} onSuggestionClick={updateJobTypeFromSuggestion} />
+                 <AiSuggestions searchTerm={appliedSearchTerm} onSuggestionClick={updateJobTypeFromSuggestion} />
               </div>
             )}
           </div>
