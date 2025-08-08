@@ -71,6 +71,7 @@ export default function LoginPage() {
       toast({ title: "Signed in successfully!", description: `Welcome, ${result.user.displayName || "User"}!` });
       router.push("/");
     } catch (error: any) {
+      console.error("Google SignIn Error:", error);
       toast({ title: "Error", description: getFriendlyError(error.code), variant: "destructive" });
     }
   };
@@ -88,6 +89,7 @@ export default function LoginPage() {
       toast({ title: "Welcome back!", description: "Signed in successfully." });
       router.push("/");
     } catch (error: any) {
+      console.error("SignIn Error:", error);
       toast({ title: "Error", description: getFriendlyError(error.code), variant: "destructive" });
     } finally {
       setLoadingSignIn(false);
@@ -117,6 +119,7 @@ export default function LoginPage() {
       toast({ title: "Account created!", description: "Welcome to Local Labor Now." });
       router.push("/");
     } catch (error: any) {
+      console.error("SignUp Error:", error);
       toast({ title: "Error", description: getFriendlyError(error.code), variant: "destructive" });
     } finally {
       setLoadingSignUp(false);
@@ -124,111 +127,126 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4 sm:p-6 lg:p-8">
-      <div className="absolute top-4 left-4">
-        <Button asChild variant="ghost">
-          <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" />Back to Home</Link>
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+       <div className="absolute top-4 left-4">
+        <Button asChild variant="outline">
+          <Link href="/">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to Home
+          </Link>
         </Button>
       </div>
-
-      <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2">
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center gap-2">
             <Briefcase className="w-8 h-8 text-primary" />
-            <h1 className="text-4xl font-bold font-headline">Local Labor Now</h1>
-          </div>
+            <h1 className="text-4xl sm:text-5xl font-bold text-primary-dark font-headline">
+            Local Labor Now
+            </h1>
         </div>
-
-        <Tabs defaultValue="sign-in" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="sign-in">Sign In</TabsTrigger>
-            <TabsTrigger value="sign-up">Sign Up</TabsTrigger>
-          </TabsList>
-
-          {/* Sign In Tab */}
-          <TabsContent value="sign-in">
-            <Card>
-              <CardHeader>
-                <CardTitle>Sign In</CardTitle>
-                <CardDescription>Access your account to find and hire workers.</CardDescription>
-              </CardHeader>
-              <form onSubmit={handleSignIn}>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="email-signin">Email</Label>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="email-signin" name="email-signin" type="email" required className="pl-10" />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="password-signin">Password</Label>
-                    <div className="relative">
-                      <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="password-signin" name="password-signin" type="password" required className="pl-10" />
-                    </div>
-                  </div>
-                </CardContent>
-                <CardFooter className="flex-col gap-4">
-                  <Button className="w-full" type="submit" disabled={loadingSignIn}>
-                    {loadingSignIn ? "Signing In..." : "Sign In"}
-                  </Button>
-                  <Button variant="outline" className="w-full" type="button" onClick={handleGoogleSignIn} disabled={loadingSignIn}>
-                    <GoogleIcon className="mr-2 h-5 w-5" /> Sign In with Google
-                  </Button>
-                </CardFooter>
-              </form>
-            </Card>
-          </TabsContent>
-
-          {/* Sign Up Tab */}
-          <TabsContent value="sign-up">
-            <Card>
-              <CardHeader>
-                <CardTitle>Sign Up</CardTitle>
-                <CardDescription>Create an account to start hiring or find work.</CardDescription>
-              </CardHeader>
-              <form onSubmit={handleSignUp}>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name-signup">Full Name</Label>
-                    <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="name-signup" name="name-signup" required className="pl-10" />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email-signup">Email</Label>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="email-signup" name="email-signup" type="email" required className="pl-10" />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="password-signup">Password</Label>
-                    <div className="relative">
-                      <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                      <Input id="password-signup" name="password-signup" type="password" required className="pl-10" />
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-2 mt-4">
-                    <Switch id="register-worker" checked={isWorker} onCheckedChange={setIsWorker} />
-                    <Label htmlFor="register-worker">Register as a Worker</Label>
-                  </div>
-                </CardContent>
-                <CardFooter className="flex-col gap-4">
-                  <Button className="w-full" type="submit" disabled={loadingSignUp}>
-                    {loadingSignUp ? "Creating Account..." : "Create Account"}
-                  </Button>
-                  <Button variant="outline" className="w-full" type="button" onClick={handleGoogleSignIn} disabled={loadingSignUp}>
-                    <GoogleIcon className="mr-2 h-5 w-5" /> Sign Up with Google
-                  </Button>
-                </CardFooter>
-              </form>
-            </Card>
-          </TabsContent>
-        </Tabs>
       </div>
-    </main>
+      <Tabs defaultValue="signin" className="w-full max-w-md">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="signin">Sign In</TabsTrigger>
+          <TabsTrigger value="signup">Sign Up</TabsTrigger>
+        </TabsList>
+        <TabsContent value="signin">
+          <Card>
+            <form onSubmit={handleSignIn}>
+              <CardHeader>
+                <CardTitle>Welcome Back</CardTitle>
+                <CardDescription>Sign in to your account to continue.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="email-signin">Email</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input id="email-signin" name="email-signin" type="email" placeholder="m@example.com" required className="pl-10" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password-signin">Password</Label>
+                   <div className="relative">
+                    <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input id="password-signin" name="password-signin" type="password" required className="pl-10" />
+                   </div>
+                </div>
+              </CardContent>
+              <CardFooter className="flex flex-col gap-4">
+                <Button type="submit" className="w-full" disabled={loadingSignIn}>
+                  {loadingSignIn ? "Signing In..." : "Sign In"}
+                </Button>
+                <div className="relative w-full">
+                    <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
+                    </div>
+                </div>
+                 <Button variant="outline" className="w-full" type="button" onClick={handleGoogleSignIn}>
+                  <GoogleIcon className="mr-2 h-5 w-5" />
+                  Sign in with Google
+                </Button>
+              </CardFooter>
+            </form>
+          </Card>
+        </TabsContent>
+        <TabsContent value="signup">
+          <Card>
+            <form onSubmit={handleSignUp}>
+              <CardHeader>
+                <CardTitle>Create an Account</CardTitle>
+                <CardDescription>Enter your details to get started.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                 <div className="space-y-2">
+                  <Label htmlFor="name-signup">Full Name</Label>
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input id="name-signup" name="name-signup" placeholder="John Doe" required className="pl-10" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email-signup">Email</Label>
+                   <div className="relative">
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input id="email-signup" name="email-signup" type="email" placeholder="m@example.com" required className="pl-10" />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password-signup">Password</Label>
+                   <div className="relative">
+                    <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                    <Input id="password-signup" name="password-signup" type="password" required className="pl-10" />
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2 pt-2">
+                    <Switch id="is-worker" checked={isWorker} onCheckedChange={setIsWorker} />
+                    <Label htmlFor="is-worker">Register as a Worker</Label>
+                </div>
+              </CardContent>
+              <CardFooter className="flex flex-col gap-4">
+                <Button type="submit" className="w-full" disabled={loadingSignUp}>
+                    {loadingSignUp ? "Creating Account..." : "Create Account"}
+                </Button>
+                  <div className="relative w-full">
+                    <div className="absolute inset-0 flex items-center">
+                        <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                        <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
+                    </div>
+                </div>
+                 <Button variant="outline" className="w-full" type="button" onClick={handleGoogleSignIn}>
+                  <GoogleIcon className="mr-2 h-5 w-5" />
+                  Sign up with Google
+                </Button>
+              </CardFooter>
+            </form>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
   );
 }
