@@ -9,8 +9,9 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Briefcase, MapPin, Search, Clock, Users } from 'lucide-react';
+import { Briefcase, MapPin, Search, Clock, Users, IndianRupee } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Slider } from '@/components/ui/slider';
 
 export default function Home() {
   const [workers, setWorkers] = useState<Worker[]>([]);
@@ -18,14 +19,17 @@ export default function Home() {
   
   const [searchTerm, setSearchTerm] = useState('');
   const [location, setLocation] = useState('');
-  const [availability, setAvailability] = useState('any'); // '10', '30', '60', '120', '1440', '10080', 'any'
+  const [availability, setAvailability] = useState('any');
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000]);
 
   const [appliedSearchTerm, setAppliedSearchTerm] = useState('');
+  const [appliedPriceRange, setAppliedPriceRange] = useState<[number, number]>([0, 1000]);
   const [userCoords, setUserCoords] = useState<{lat: number; lng: number} | null>(null);
 
   const handleSearch = () => {
     setIsLoading(true);
     setAppliedSearchTerm(searchTerm);
+    setAppliedPriceRange(priceRange);
     // In a real app, you might trigger a new fetch here.
     // For this mock version, filtering happens in useMemo.
   };
@@ -64,10 +68,11 @@ export default function Home() {
         const searchTermMatch = appliedSearchTerm === '' || worker.jobType.toLowerCase().includes(appliedSearchTerm.toLowerCase());
         const locationMatch = location === '' || worker.city.toLowerCase().includes(location.toLowerCase()) || worker.pincode.includes(location);
         const availabilityMatch = availability === 'any' || worker.availableInMinutes <= parseInt(availability);
-        return searchTermMatch && locationMatch && availabilityMatch;
+        const priceMatch = worker.hourlyRate >= appliedPriceRange[0] && worker.hourlyRate <= appliedPriceRange[1];
+        return searchTermMatch && locationMatch && availabilityMatch && priceMatch;
       })
       .sort((a, b) => a.rating > b.rating ? -1 : 1); // Mock sorting by rating
-  }, [workers, appliedSearchTerm, location, availability]);
+  }, [workers, appliedSearchTerm, location, availability, appliedPriceRange]);
   
   useEffect(() => {
       // Simulate network delay for filtering
@@ -76,7 +81,7 @@ export default function Home() {
           setIsLoading(false);
       }, 500);
       return () => clearTimeout(timer);
-  }, [appliedSearchTerm, location, availability]);
+  }, [appliedSearchTerm, location, availability, appliedPriceRange]);
 
 
   const updateJobTypeFromSuggestion = (newJobType: string) => {
@@ -107,7 +112,7 @@ export default function Home() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
               <div className="space-y-2">
                 <label htmlFor="search-job" className="text-sm font-medium text-muted-foreground">Job Type</label>
                 <div className="relative">
@@ -141,6 +146,23 @@ export default function Home() {
                     <SelectItem value="10080">1 week</SelectItem>
                   </SelectContent>
                 </Select>
+              </div>
+               <div className="space-y-2">
+                 <label htmlFor="price-range" className="text-sm font-medium text-muted-foreground">Price Range (₹/hr)</label>
+                 <div className='pt-2'>
+                    <Slider
+                        id="price-range"
+                        max={1000}
+                        step={50}
+                        value={priceRange}
+                        onValueChange={setPriceRange}
+                        className="w-full"
+                    />
+                 </div>
+                 <div className="flex justify-between text-xs text-muted-foreground">
+                    <span>₹{priceRange[0]}</span>
+                    <span>₹{priceRange[1]}</span>
+                 </div>
               </div>
             </div>
              <div className="mt-6 flex justify-end">
