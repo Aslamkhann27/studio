@@ -65,6 +65,26 @@ export default function LoginPage() {
     }, 1000);
   }
 
+  const UserTypeSelector = () => (
+     <div className="space-y-3">
+        <Label>I am a:</Label>
+        <RadioGroup defaultValue="hirer" value={userType} className="grid grid-cols-2 gap-4" onValueChange={setUserType}>
+            <div>
+                <RadioGroupItem value="hirer" id="hirer-signin" className="peer sr-only" />
+                <Label htmlFor="hirer-signin" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                    Hirer
+                </Label>
+            </div>
+             <div>
+                <RadioGroupItem value="worker" id="worker-signin" className="peer sr-only" />
+                <Label htmlFor="worker-signin" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                    Worker
+                </Label>
+            </div>
+        </RadioGroup>
+    </div>
+  );
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4 sm:p-6 lg:p-8">
         <div className="absolute top-4 left-4">
@@ -99,6 +119,7 @@ export default function LoginPage() {
               </CardHeader>
               <form onSubmit={handleAuthAction('signin')}>
               <CardContent className="space-y-4">
+                <UserTypeSelector />
                 <div className="space-y-2">
                     <Label htmlFor="email-signin">Email</Label>
                     <div className="relative">
@@ -138,17 +159,17 @@ export default function LoginPage() {
               <CardContent className="space-y-4">
                  <div className="space-y-3">
                     <Label>I want to:</Label>
-                    <RadioGroup defaultValue="hirer" className="grid grid-cols-2 gap-4" onValueChange={setUserType}>
+                    <RadioGroup defaultValue="hirer" value={userType} className="grid grid-cols-2 gap-4" onValueChange={setUserType}>
                         <div>
-                            <RadioGroupItem value="hirer" id="hirer" className="peer sr-only" />
-                            <Label htmlFor="hirer" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                            <RadioGroupItem value="hirer" id="hirer-signup" className="peer sr-only" />
+                            <Label htmlFor="hirer-signup" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
                                 Hire Workers
                             </Label>
                         </div>
 
                          <div>
-                            <RadioGroupItem value="worker" id="worker" className="peer sr-only" />
-                            <Label htmlFor="worker" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                            <RadioGroupItem value="worker" id="worker-signup" className="peer sr-only" />
+                            <Label htmlFor="worker-signup" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
                                 Find a Job
                             </Label>
                         </div>
