@@ -9,7 +9,6 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Briefcase, Key, Mail, User, ArrowLeft } from "lucide-react";
 import Link from 'next/link';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { auth } from '@/lib/firebase';
 import { GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -47,7 +46,6 @@ export default function LoginPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
-  const [userType, setUserType] = useState('hirer');
 
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
@@ -57,7 +55,7 @@ export default function LoginPage() {
       const user = result.user;
       toast({
         title: 'Sign in successful!',
-        description: `Welcome back, ${user.displayName}! You're signed in as a ${userType}.`,
+        description: `Welcome back, ${user.displayName}!`,
       });
       router.push('/');
     } catch (error: any) {
@@ -84,13 +82,13 @@ export default function LoginPage() {
             userCredential = await signInWithEmailAndPassword(auth, email, password);
             toast({
                 title: 'Sign in successful!',
-                description: `Welcome back! You're signed in as a ${userType}.`,
+                description: `Welcome back!`,
             });
         } else {
             userCredential = await createUserWithEmailAndPassword(auth, email, password);
             toast({
                 title: 'Account created!',
-                description: `Welcome! Your account has been created as a ${userType}.`,
+                description: `Welcome! Your account has been created.`,
             });
         }
         if (userCredential.user) {
@@ -106,26 +104,6 @@ export default function LoginPage() {
         setIsLoading(false);
     }
   }
-
-  const UserTypeSelector = () => (
-     <div className="space-y-3">
-        <Label>I am a:</Label>
-        <RadioGroup defaultValue="hirer" value={userType} className="grid grid-cols-2 gap-4" onValueChange={setUserType}>
-            <div>
-                <RadioGroupItem value="hirer" id="hirer-signin" className="peer sr-only" />
-                <Label htmlFor="hirer-signin" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                    Hirer
-                </Label>
-            </div>
-             <div>
-                <RadioGroupItem value="worker" id="worker-signin" className="peer sr-only" />
-                <Label htmlFor="worker-signin" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                    Worker
-                </Label>
-            </div>
-        </RadioGroup>
-    </div>
-  );
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4 sm:p-6 lg:p-8">
@@ -161,7 +139,6 @@ export default function LoginPage() {
               </CardHeader>
               <form onSubmit={handleAuthAction('signin')}>
               <CardContent className="space-y-4">
-                <UserTypeSelector />
                 <div className="space-y-2">
                     <Label htmlFor="email-signin">Email</Label>
                     <div className="relative">
@@ -199,24 +176,6 @@ export default function LoginPage() {
               </CardHeader>
                <form onSubmit={handleAuthAction('signup')}>
               <CardContent className="space-y-4">
-                 <div className="space-y-3">
-                    <Label>I want to:</Label>
-                    <RadioGroup defaultValue="hirer" value={userType} className="grid grid-cols-2 gap-4" onValueChange={setUserType}>
-                        <div>
-                            <RadioGroupItem value="hirer" id="hirer-signup" className="peer sr-only" />
-                            <Label htmlFor="hirer-signup" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                                Hire Workers
-                            </Label>
-                        </div>
-
-                         <div>
-                            <RadioGroupItem value="worker" id="worker-signup" className="peer sr-only" />
-                            <Label htmlFor="worker-signup" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                                Find a Job
-                            </Label>
-                        </div>
-                    </RadioGroup>
-                </div>
                 <div className="space-y-2">
                     <Label htmlFor="name-signup">Full Name</Label>
                     <div className="relative">
@@ -256,5 +215,3 @@ export default function LoginPage() {
     </main>
   );
 }
-
-    
