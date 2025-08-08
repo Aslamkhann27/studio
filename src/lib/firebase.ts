@@ -7,11 +7,10 @@ import { getFirestore } from 'firebase/firestore';
 const firebaseConfig = {
   "projectId": "local-labor-now",
   "appId": "1:694759142356:web:3f98dfe207f736cead1c41",
-  "storageBucket": "local-labor-now.appspot.com",
+  "storageBucket": "local-labor-now.firebasestorage.app",
   "apiKey": "AIzaSyCMQBw9tfKCl8AjafcGFQhfsLVnWasELXg",
   "authDomain": "local-labor-now.firebaseapp.com",
-  "messagingSenderId": "694759142356",
-  "measurementId": "G-XXXXXXXXXX"
+  "messagingSenderId": "694759142356"
 };
 
 // Initialize Firebase
