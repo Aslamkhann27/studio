@@ -13,6 +13,7 @@ import { auth } from '@/lib/firebase';
 import { GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { Switch } from '@/components/ui/switch';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -46,6 +47,7 @@ export default function LoginPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [isWorker, setIsWorker] = useState(false);
 
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
@@ -202,6 +204,10 @@ export default function LoginPage() {
                         <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                         <Input id="password-signup" name="password-signup" type="password" required className="pl-10"/>
                     </div>
+                </div>
+                <div className="flex items-center space-x-2 mt-4">
+                  <Switch id="register-worker" checked={isWorker} onCheckedChange={setIsWorker} />
+                  <Label htmlFor="register-worker">Register as a Worker</Label>
                 </div>
               </CardContent>
               <CardFooter className="flex-col gap-4">
