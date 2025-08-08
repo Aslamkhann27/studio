@@ -10,6 +10,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Briefcase, Key, Mail, User, ArrowLeft } from "lucide-react";
 import Link from 'next/link';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { auth } from '@/lib/firebase';
+import { GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
@@ -40,29 +44,65 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 
 export default function LoginPage() {
-
+  const { toast } = useToast();
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [userType, setUserType] = useState('hirer');
 
-  const handleGoogleSignIn = () => {
+  const handleGoogleSignIn = async () => {
     setIsLoading(true);
-    // Mock Google sign-in
     console.log('Attempting Google Sign-in with user type:', userType);
-    setTimeout(() => {
-        alert('Google Sign-in clicked! (This is a mock action)');
+    const provider = new GoogleAuthProvider();
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      toast({
+        title: 'Sign in successful!',
+        description: `Welcome back, ${user.displayName}! You're signed in as a ${userType}.`,
+      });
+      router.push('/');
+    } catch (error: any) {
+      toast({
+        title: 'Uh oh! Something went wrong.',
+        description: error.message,
+        variant: 'destructive',
+      });
+    } finally {
         setIsLoading(false);
-    }, 1000);
+    }
   };
   
-  const handleAuthAction = (action: 'signin' | 'signup') => (e: React.FormEvent) => {
+  const handleAuthAction = (action: 'signin' | 'signup') => async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-     // Mock Auth action
-    console.log(`Attempting ${action} as ${userType}`);
-    setTimeout(() => {
-        alert(`${action === 'signin' ? 'Sign-in' : 'Sign-up'} clicked! (This is a mock action)`);
+    const form = e.target as HTMLFormElement;
+    const email = (form.elements.namedItem('email') as HTMLInputElement).value;
+    const password = (form.elements.namedItem('password') as HTMLInputElement).value;
+    
+    try {
+        if (action === 'signin') {
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            toast({
+                title: 'Sign in successful!',
+                description: `Welcome back! You're signed in as a ${userType}.`,
+            });
+        } else {
+            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            toast({
+                title: 'Account created!',
+                description: `Welcome! Your account has been created as a ${userType}.`,
+            });
+        }
+        router.push('/');
+    } catch (error: any) {
+         toast({
+            title: 'Uh oh! Something went wrong.',
+            description: error.message,
+            variant: 'destructive',
+        });
+    } finally {
         setIsLoading(false);
-    }, 1000);
+    }
   }
 
   const UserTypeSelector = () => (
@@ -124,14 +164,14 @@ export default function LoginPage() {
                     <Label htmlFor="email-signin">Email</Label>
                     <div className="relative">
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="email-signin" type="email" placeholder="m@example.com" required className="pl-10" />
+                        <Input id="email-signin" name="email" type="email" placeholder="m@example.com" required className="pl-10" />
                     </div>
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="password-signin">Password</Label>
                     <div className="relative">
                         <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="password-signin" type="password" required className="pl-10"/>
+                        <Input id="password-signin" name="password" type="password" required className="pl-10"/>
                     </div>
                 </div>
               </CardContent>
@@ -186,14 +226,14 @@ export default function LoginPage() {
                     <Label htmlFor="email-signup">Email</Label>
                      <div className="relative">
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="email-signup" type="email" placeholder="m@example.com" required className="pl-10"/>
+                        <Input id="email-signup" name="email" type="email" placeholder="m@example.com" required className="pl-10"/>
                     </div>
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="password-signup">Password</Label>
                      <div className="relative">
                         <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input id="password-signup" type="password" required className="pl-10"/>
+                        <Input id="password-signup" name="password" type="password" required className="pl-10"/>
                     </div>
                 </div>
               </CardContent>
@@ -214,5 +254,3 @@ export default function LoginPage() {
     </main>
   );
 }
-
-    

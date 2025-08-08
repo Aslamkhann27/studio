@@ -19,3 +19,10 @@ export interface Worker {
   };
   workMode: 'on-site' | 'remote' | 'hybrid';
 }
+
+export interface AppUser {
+    uid: string;
+    email: string | null;
+    displayName: string | null;
+    photoURL: string | null;
+}
