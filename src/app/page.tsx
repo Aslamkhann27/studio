@@ -110,9 +110,14 @@ export default function Home() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="any">Any Time</SelectItem>
+                    <SelectItem value="10">10 minutes</SelectItem>
                     <SelectItem value="30">30 minutes</SelectItem>
                     <SelectItem value="60">1 hour</SelectItem>
                     <SelectItem value="120">2 hours</SelectItem>
+                    <SelectItem value="240">4 hours</SelectItem>
+                    <SelectItem value="480">8 hours</SelectItem>
+                    <SelectItem value="1440">1 day</SelectItem>
+                    <SelectItem value="10080">1 week</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
