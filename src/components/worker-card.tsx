@@ -58,8 +58,8 @@ export default function WorkerCard({ worker, userCoords }: WorkerCardProps) {
   const distance = userCoords && worker.workMode !== 'remote' ? getDistance(userCoords, worker.coords) : null;
 
   return (
-     <Link href={`/worker/${worker.id}`} className="block">
-        <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 h-full">
+    <Card className="flex flex-col overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 h-full">
+        <Link href={`/worker/${worker.id}`} className="block">
             <CardHeader className="p-0 relative">
                 <Image
                 src={worker.photoUrl}
@@ -107,18 +107,18 @@ export default function WorkerCard({ worker, userCoords }: WorkerCardProps) {
                     )}
                 </div>
             </CardContent>
-            <CardFooter className="p-4 pt-0 flex justify-between items-center bg-gray-50/50 mt-auto">
-                <p className="text-lg font-semibold text-primary">
-                ₹{worker.hourlyRate}
-                <span className="text-xs font-normal text-muted-foreground">/hr</span>
-                </p>
-                <Button size="sm" asChild>
-                    <Link href={`/worker/${worker.id}`}>
-                        View Profile
-                    </Link>
-                </Button>
-            </CardFooter>
-        </Card>
-    </Link>
+        </Link>
+        <CardFooter className="p-4 pt-0 flex justify-between items-center bg-gray-50/50 mt-auto">
+            <p className="text-lg font-semibold text-primary">
+            ₹{worker.hourlyRate}
+            <span className="text-xs font-normal text-muted-foreground">/hr</span>
+            </p>
+            <Button size="sm" asChild>
+                <Link href={`/worker/${worker.id}`}>
+                    View Profile
+                </Link>
+            </Button>
+        </CardFooter>
+    </Card>
   );
 }
