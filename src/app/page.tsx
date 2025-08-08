@@ -241,7 +241,23 @@ export default function Home() {
                     <Input id="location" placeholder="City or Pincode" value={location} onChange={(e) => setLocation(e.target.value)} className="pl-10" />
                 </div>
               </div>
-              <div className="space-y-2">
+                <div className="space-y-2">
+                    <label htmlFor="availability" className="text-sm font-medium text-muted-foreground">Availability</label>
+                    <Select value={availability} onValueChange={setAvailability}>
+                        <SelectTrigger id="availability" className="w-full">
+                            <Clock className="h-5 w-5 text-muted-foreground mr-2"/>
+                            <SelectValue placeholder="Select availability" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="any">Any Time</SelectItem>
+                            <SelectItem value="0">Immediately</SelectItem>
+                            <SelectItem value="60">Within 1 hour</SelectItem>
+                            <SelectItem value="240">Within 4 hours</SelectItem>
+                            <SelectItem value="1440">Within 24 hours</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+               <div className="space-y-2">
                  <label htmlFor="work-mode" className="text-sm font-medium text-muted-foreground">Work Mode</label>
                  <Select value={workMode} onValueChange={(value) => setWorkMode(value as any)}>
                    <SelectTrigger id="work-mode" className="w-full">
@@ -255,7 +271,7 @@ export default function Home() {
                   </SelectContent>
                 </Select>
               </div>
-               <div className="space-y-2 lg:col-span-2">
+               <div className="space-y-2">
                  <label htmlFor="price-range" className="text-sm font-medium text-muted-foreground">Price Range (₹/hr)</label>
                  <div className='pt-2'>
                     <Slider
