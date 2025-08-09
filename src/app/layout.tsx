@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Local Labor Now',
-  description: 'Find trusted blue-collar workers in your area.',
+  title: 'Graftr',
+  description: 'Find skilled workers for any job.',
 };
 
 export default function RootLayout({

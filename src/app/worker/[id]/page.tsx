@@ -59,7 +59,7 @@ export default function WorkerProfilePage() {
           <Link href="/" className="inline-flex items-center gap-2 text-primary">
             <Briefcase className="w-7 h-7" />
             <h1 className="text-2xl font-bold font-headline">
-              Local Labor Now
+              Graftr
             </h1>
           </Link>
           <Button asChild variant="outline">

@@ -116,7 +116,7 @@ export default function LoginPage() {
           createdAt: new Date(),
         });
       }
-      toast({ title: "Account created!", description: "Welcome to Local Labor Now." });
+      toast({ title: "Account created!", description: "Welcome to Graftr." });
       router.push("/");
     } catch (error: any) {
       console.error("SignUp Error:", error);
@@ -140,7 +140,7 @@ export default function LoginPage() {
         <div className="inline-flex items-center gap-2">
             <Briefcase className="w-8 h-8 text-primary" />
             <h1 className="text-4xl sm:text-5xl font-bold text-primary-dark font-headline">
-            Local Labor Now
+            Graftr
             </h1>
         </div>
       </div>
